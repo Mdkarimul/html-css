@@ -1,0 +1,53 @@
+/*  hi karimul this is the css page */
+
+* {
+  padding: 0px;
+  margin: 0px;
+  box-sizing: border-box;
+}
+
+@property --gradient-rotation {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.card-cont {
+  display: grid;
+  place-items: center;
+  height: 100vh;
+  background-color: black;
+}
+
+.card {
+  width: 23rem;
+  height: 32rem;
+  background-color: rgb(34, 34, 34);
+  border-radius: 1rem;
+  position: relative;
+}
+.card::before {
+  content: "";
+  position: absolute;
+  background: conic-gradient(
+    var(--gradient-rotation),
+    gold,
+    red,
+    magenta,
+    blue,
+    aqua
+  );
+  inset: -0.5rem;
+  border-radius: inherit;
+  z-index:-1;
+  animation: rotation 5s infinite linear;
+}
+
+@keyframes rotation {
+  0% {
+    --gradient-rotation: 0deg;
+  }
+  100% {
+    --gradient-rotation: 360deg;
+  }
+}
