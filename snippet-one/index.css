@@ -26,11 +26,11 @@
   border-radius: 1rem;
   position: relative;
 }
-.card::before {
+.card::before,.card::after {
   content: "";
   position: absolute;
   background: conic-gradient(
-    var(--gradient-rotation),
+    from var(--gradient-rotation),
     gold,
     red,
     magenta,
@@ -41,6 +41,10 @@
   border-radius: inherit;
   z-index:-1;
   animation: rotation 5s infinite linear;
+}
+
+.card::after {
+    filter:blur(3rem);
 }
 
 @keyframes rotation {
